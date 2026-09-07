@@ -2,6 +2,8 @@
 
 루트에서 자주 쓰는 실행과 검증 명령 모음입니다.
 
+로컬 환경 파일은 [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md)를 따릅니다. 설정 정적 검증은 `node scripts/verify-local-environment.mjs`로 실행합니다. 각 백엔드의 기본 프로필로 실행하는 아래 명령과 Gateway 연동용 `local` 명시 실행은 구분합니다.
+
 ## Aggregate Build
 
 ```bash
@@ -46,7 +48,7 @@
 ## Stock Smoke Checks
 
 ```bash
-cp .env.example .env
+# 별도 env 파일 없이 실행합니다. URL·토큰 변경은 셸 환경 변수로 전달합니다.
 scripts/stock-smoke.sh
 scripts/stock-h2-smoke.sh
 STOCK_SMOKE_RUN_BATCH_JOBS=true scripts/stock-smoke.sh
@@ -56,7 +58,7 @@ STOCK_BATCH_INTERNAL_TOKEN=<token> STOCK_SMOKE_RUN_BATCH_JOBS=true scripts/stock
 ## Frontend Run
 
 ```bash
-cd muse-front-service && npm install && npm run dev
+cd muse-front-service && npm install && npm run local
 cd zeroq-front-service && npm install && npm run dev
 cd zeroq-front-admin && npm install && npm run dev
 cd semo-front-service && npm install && npm run dev

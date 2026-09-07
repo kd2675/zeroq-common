@@ -8,6 +8,8 @@
 |---|---|
 | `README.md` | 워크스페이스 전체 구조와 실행 개요 |
 | `HELP.md` | 루트에서 자주 쓰는 명령 모음 |
+| `LOCAL_DEVELOPMENT.md` | 전체 프로젝트 local env, 포트, direct/gateway 연결, 내부 토큰 정합성 |
+| `scripts/verify-local-environment.mjs` | 비밀값을 출력하지 않는 로컬 환경 정적 검증 |
 | `AGENTS.md` | 작업 규칙과 문서 유지 기준 |
 | `COMMIT_MESSAGE_CONVENTION.md` | 한국어 커밋 메시지 작성 규칙 |
 | `docs/ubuntu-data-nvme-migration-runbook.md` | Ubuntu `/data` HDD를 NVMe SSD로 이전하는 실행 절차 |
@@ -49,7 +51,7 @@
 | `muse-back-service/` | `README.md`, `HELP.md`, `AGENTS.md`, `AGENTS_MUSE_CONTEST_UNIFIED.md` |
 | `muse-front-service/` | `README.md`, `AGENTS.md` |
 | `semo-back-service/` | `README.md`, `HELP.md`, `AGENTS.md` |
-| `semo-front-service/` | `README.md`, `AGENTS.md`, `SEMO_MORE_FEATURE_GUIDE.md` |
+| `semo-front-service/` | `README.md`, `AGENTS.md`, `SEMO_MORE_FEATURE_GUIDE.md`, `SEMO_COMMERCIAL_READINESS.md` |
 | `sbng-front-service/` | `README.md`, `AGENTS.md` |
 
 ## Recommended Reading Order
@@ -71,6 +73,7 @@
 15. Stock KOSPI 1/100 시장·V5 신규 시작이면 `stock-back-service/docs/market-simulation/21-kospi-one-hundredth-v5-fresh-start.md`
 16. Muse 작업이면 `muse-back-service/AGENTS_MUSE_CONTEST_UNIFIED.md`
 17. Semo 기능 판단·추가·재구성·UIUX 검증이면 `semo-front-service/SEMO_MORE_FEATURE_GUIDE.md`
+18. Semo 첫 사용·기능 연결 개선의 검증 및 출시 준비 경계는 `semo-front-service/SEMO_COMMERCIAL_READINESS.md`
 
 ## Maintenance Rules
 

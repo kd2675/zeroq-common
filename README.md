@@ -122,12 +122,14 @@
 ## Requirements
 
 - Java `21+`
-- Node.js `20+` 권장
+- Node.js `22.22.2`에서 검증 (앱별 `package.json`의 engines 우선)
 - npm `10+` 권장
 - MySQL `8+`
 - 백엔드 테스트용 H2
 
 ## Build and Run
+
+환경 파일 준비와 local/direct/gateway 연결은 [로컬 환경 가이드](LOCAL_DEVELOPMENT.md)를 먼저 확인합니다. 루트 `.env` 하나로 모든 앱이 설정되지는 않습니다.
 
 ### Backend aggregate build
 ```bash
@@ -163,22 +165,24 @@ npm run dev
 ./gradlew :stock-batch-service:test
 ```
 
-Stock API는 Gateway를 통해 `/api/stock/v1/**`로 접근합니다. 로그인/회원가입은 기존 `auth-back-server`와 `cloud-back-server`를 사용하며, local OAuth client id는 `stock-front-service`입니다.
+Stock API의 기본 local-direct 연결은 `20480`, 인증 서버는 `9000`입니다. Gateway를 선택하면 `/api/stock/v1/**`를 `8080`으로 호출하고 백엔드는 `local` 프로필로 실행합니다. local OAuth client id는 `stock-front-service`입니다.
 stock 프론트에서 받은 JWT를 gateway가 검증하므로 `AUTH_JWT_SECRET`과 `CLOUD_JWT_SECRET`은 같은 값이어야 합니다.
 
-Stock `local`/`dev` profile은 별도 env가 없으면 다른 백엔드 서비스와 맞춰 원격 개발 인프라 `jdbc:mysql://kimd0.iptime.org:23306/STOCK_SERVICE?zeroDateTimeBehavior=convertToNull&useLegacyDatetimeCode=false&serverTimezone=Asia/Seoul&noAccessToProcedureBodies=true&useSSL=false&allowPublicKeyRetrieval=true&connectTimeout=5000&socketTimeout=30000&tcpKeepAlive=true`와 Redis `kimd0.iptime.org:26379`를 기본값으로 사용합니다. 별도 로컬 MySQL/Redis를 쓰려면 `.env`에서 `STOCK_DB_URL`, `STOCK_REDIS_HOST`, `STOCK_REDIS_PORT`를 직접 오버라이드합니다. `prod` profile은 `STOCK_DB_URL`, `STOCK_DB_USERNAME`, `STOCK_DB_PASSWORD`, `STOCK_REDIS_HOST`, `STOCK_REDIS_PORT`를 명시 주입하는 구조입니다. stock 서비스는 루트 `.env`와 각 서비스 `.env`를 optional import로 읽습니다.
+Stock local은 기존 원격 개발 MySQL/Redis를 기본 주소로 사용합니다. 개발 PC의 DB/Redis로 바꾸려면 각 모듈의 `.env`에 `STOCK_DB_URL`, `STOCK_DB_USERNAME`, `STOCK_DB_PASSWORD`, `STOCK_REDIS_HOST`, `STOCK_REDIS_PORT`를 지정합니다. Stock DB URL은 연결 옵션을 제외한 `jdbc:mysql://host:port/SCHEMA` 형식입니다. 운영 설정과 실제 비밀값은 분리하며, 루트 `.env`만으로 모든 실행 위치에서 값이 주입된다고 가정하지 않습니다.
 
 `stock-back-service`는 다른 JPA 백엔드 서비스처럼 `database.datasource.pub.master/slave1`, `PubDataConfig`, `RoutingDataSource`를 사용합니다. read-only 트랜잭션은 slave로 라우팅되며, 현재 local/dev 기본값은 master와 slave가 같은 DB를 보도록 둡니다. `stock-batch-service`는 JPA가 아닌 `JdbcTemplate` 워커라서 단일 `spring.datasource` 자동 구성을 유지합니다.
-루트 `.env.example`은 smoke check와 local/dev override에 쓰는 stock 기본 환경 변수 샘플입니다. 로컬 전용 값은 `.env`로 복사해 사용하고 커밋하지 않습니다.
+루트에는 별도 env 파일이나 예제를 두지 않습니다. 애플리케이션은 `stock-back-service/.env`, `stock-batch-service/.env`를 사용하고 실제 값은 커밋하지 않습니다. smoke 스크립트의 URL·토큰 변경은 셸 환경 변수로 전달합니다.
 
-Full local stock flow:
+Gateway를 포함한 local stock flow (각 명령은 별도 터미널, 배치 기동 시 실제 개발 DB 작업이 실행될 수 있음):
+
+프론트도 Gateway로 호출하려면 `.env.local`의 API 모드를 `gateway`로 바꾸고 Stock/auth URL을 모두 `http://localhost:8080`으로 지정합니다.
 
 ```bash
 ./gradlew :eureka-back-server:bootRun
-./gradlew :auth-back-server:bootRun
+./gradlew :auth-back-server:bootRun --args='--spring.profiles.active=local'
 ./gradlew :cloud-back-server:bootRun
-./gradlew :stock-back-service:bootRun
-./gradlew :stock-batch-service:bootRun
+./gradlew :stock-back-service:bootRun --args='--spring.profiles.active=local'
+./gradlew :stock-batch-service:bootRun --args='--spring.profiles.active=local'
 cd stock-front-service && npm run dev
 ```
 
@@ -198,7 +202,7 @@ STOCK_ACCESS_TOKEN=<jwt> STOCK_SMOKE_PLACE_ORDER=true STOCK_SMOKE_CLIENT_ORDER_I
 
 현재 repo만으로 HTTP smoke를 빠르게 확인하려면 H2 기반 test/smoke profile smoke를 사용합니다.
 H2 smoke 포트는 일반 local 포트와 분리되어 있으며, 필요하면 `STOCK_H2_BACK_URL`, `STOCK_H2_BATCH_URL`, `STOCK_H2_BATCH_INTERNAL_PORT`로 바꿉니다.
-H2 smoke는 기본 현재가 체결 모드와 `internal-order-book` 모드를 모두 bootRun 경로로 확인합니다.
+H2 smoke가 검증하는 현재 범위는 해당 스크립트와 Stock 서비스 문서를 기준으로 확인합니다.
 
 ```bash
 scripts/stock-h2-smoke.sh
@@ -228,7 +232,7 @@ npm run verify:contract
 Cloud Gateway를 통해 batch job을 실행할 때는 `/internal/stock-batch/v1/jobs/**` 경로를 사용합니다. 이 경로는 일반 사용자 JWT가 아니라 `X-Gateway-Id`, `X-Gateway-Timestamp`, `X-Gateway-Nonce`, `X-Gateway-Signature` 기반 내부 HMAC 인증을 통과해야 하며, gateway가 `STOCK_BATCH_INTERNAL_TOKEN` 값을 `X-Internal-Token`으로 batch 서버에 전달합니다.
 `scripts/stock-smoke.sh`에서 gateway batch job 경로까지 검증하려면 `ZEROQ_GATEWAY_SHARED_SECRET`과 `STOCK_SMOKE_RUN_GATEWAY_BATCH_JOBS=true`를 함께 설정합니다.
 
-장 마감 정산 스케줄은 기본적으로 평일 15:40 `Asia/Seoul` 기준입니다. 운영 시간이나 시장 기준을 바꿔야 하면 `STOCK_BATCH_SETTLEMENT_CRON`, `STOCK_BATCH_SETTLEMENT_ZONE`으로 조정합니다.
+장 마감·정산 스케줄은 `stock-batch-service`의 현재 market-close 설정과 `docs/stock-eod-refactoring-plan-2026-07-15.md`를 따릅니다. 과거 `STOCK_BATCH_SETTLEMENT_CRON`/`STOCK_BATCH_SETTLEMENT_ZONE` 변수는 현재 구현에서 사용하지 않습니다.
 
 ### Stock frontend
 ```bash
@@ -242,13 +246,14 @@ npm run build
 
 - 루트 `settings.gradle`은 백엔드 모듈만 포함합니다.
 - 프론트 앱은 루트 Gradle에 포함되지 않으며 각 디렉토리에서 독립적으로 관리합니다.
-- `muse-back-service`와 `semo-back-service`는 기본 포트가 동일하므로 로컬에서 동시에 띄우려면 프로필 또는 포트를 조정해야 합니다.
+- `muse-back-service`의 local 포트는 `20281`, `semo-back-service`는 `20280`으로 동시에 실행할 수 있습니다. dev/prod/test 포트는 각 서비스 설정을 별도로 확인합니다.
 - 실제 기술 스택, 포트, 라우트, 의존성은 각 프로젝트의 `build.gradle`, `package.json`, `application*.yml`, 서비스 `README.md`, `AGENTS.md`를 우선으로 봐야 합니다.
 
 ## Documentation Entry Points
 
 - Workspace guide: `AGENTS.md`
 - Command reference: `HELP.md`
+- Local environment setup: [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md)
 - Documentation index: `AGENTS_DOCUMENTATION_INDEX.md`
 - Semo More feature guide: `semo-front-service/SEMO_MORE_FEATURE_GUIDE.md`
 - Muse operational note: `muse-back-service/AGENTS_MUSE_CONTEST_UNIFIED.md`

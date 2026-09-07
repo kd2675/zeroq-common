@@ -1,29 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-load_dotenv() {
-  local env_file="${1:-.env}"
-  local line key value
-
-  if [[ ! -f "${env_file}" ]]; then
-    return
-  fi
-
-  while IFS= read -r line || [[ -n "${line}" ]]; do
-    line="${line%$'\r'}"
-    [[ -z "${line}" || "${line}" == \#* || "${line}" != *=* ]] && continue
-
-    key="${line%%=*}"
-    value="${line#*=}"
-    [[ "${key}" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || continue
-
-    if [[ -z "${!key+x}" ]]; then
-      export "${key}=${value}"
-    fi
-  done <"${env_file}"
-}
-
-load_dotenv ".env"
+# Configuration uses shell environment variables; no workspace env file is loaded.
 
 GATEWAY_URL="${GATEWAY_URL:-http://localhost:8080}"
 STOCK_BACK_URL="${STOCK_BACK_URL:-http://localhost:20480}"

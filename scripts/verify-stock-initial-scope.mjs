@@ -35,7 +35,6 @@ const files = {
   orderTypeEnum: read("stock-back-service/src/main/java/stock/back/service/database/entity/OrderType.java"),
   marketTypeEnum: read("stock-back-service/src/main/java/stock/back/service/database/entity/MarketType.java"),
   marketSessionStatusEnum: read("stock-back-service/src/main/java/stock/back/service/database/entity/MarketSessionStatus.java"),
-  envExample: read(".env.example"),
   stockBackApplication: read("stock-back-service/src/main/resources/application.yml"),
   stockBackDevApplication: read("stock-back-service/src/main/resources/application-dev.yml"),
   stockBackProdApplication: read("stock-back-service/src/main/resources/application-prod.yml"),
@@ -426,15 +425,11 @@ const checks = [
   ],
   [
     "stock smoke defaults do not assume seeded market or symbol",
-    includesAll(files.envExample, [
-      "STOCK_SMOKE_EXPECT_SEEDED_MARKET=false",
-      "STOCK_SMOKE_SYMBOL=",
-    ])
-      && includesAll(files.stockSmoke, [
-        'STOCK_SMOKE_EXPECT_SEEDED_MARKET="${STOCK_SMOKE_EXPECT_SEEDED_MARKET:-false}"',
-        'STOCK_SMOKE_SYMBOL="${STOCK_SMOKE_SYMBOL:-}"',
-        "STOCK_SMOKE_SYMBOL is required when seeded market or order placement smoke checks are enabled",
-      ]),
+    includesAll(files.stockSmoke, [
+      'STOCK_SMOKE_EXPECT_SEEDED_MARKET="${STOCK_SMOKE_EXPECT_SEEDED_MARKET:-false}"',
+      'STOCK_SMOKE_SYMBOL="${STOCK_SMOKE_SYMBOL:-}"',
+      "STOCK_SMOKE_SYMBOL is required when seeded market or order placement smoke checks are enabled",
+    ]),
   ],
   [
     "seeded 005930 smoke data is limited to explicit smoke profiles",
@@ -564,15 +559,11 @@ const checks = [
   ],
   [
     "stock local docs and examples match local-direct batch port and token",
-    includesAll(files.envExample, [
-      "STOCK_BATCH_INTERNAL_TOKEN=local-stock-batch-internal-token",
-      "STOCK_BATCH_URL=http://localhost:20481",
+    includesAll(files.rootReadme, [
+      "`20481` (`local/local-direct/dev`)",
+      "기본 `local-direct`는 `local-stock-batch-internal-token`을 사용하고 `20481` 포트로 뜹니다.",
+      "빈 token 허용은 테스트/smoke 편의 profile에서만 켭니다.",
     ])
-      && includesAll(files.rootReadme, [
-        "`20481` (`local/local-direct/dev`)",
-        "기본 `local-direct`는 `local-stock-batch-internal-token`을 사용하고 `20481` 포트로 뜹니다.",
-        "빈 token 허용은 테스트/smoke 편의 profile에서만 켭니다.",
-      ])
       && includesAll(files.stockBatchReadme, [
         "| `local-direct` | `20481` |",
         "기본 `local-direct`는 `local-stock-batch-internal-token`을 사용하고 `20481` 포트로 뜹니다.",
