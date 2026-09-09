@@ -31,7 +31,7 @@
 | 경로 | 문서 |
 |---|---|
 | `stock-back-service/` | `README.md`, `AGENTS.md`, `STOCK_MARKET_FEATURE_ROADMAP.md`, `docs/market-simulation/00-overview.md`, `docs/market-simulation/13-code-ownership-map.md`, `docs/market-simulation/14-feature-change-playbooks.md`, `docs/market-simulation/15-corporate-action-scope.md`, `docs/market-simulation/16-initial-essential-scope-audit.md`, `docs/market-simulation/17-essential-completion-evidence.md`, `docs/market-simulation/21-kospi-one-hundredth-v5-fresh-start.md`, `docs/market-simulation/feature-handbook/`, `docs/market-simulation/development-specs/` |
-| `stock-batch-service/` | `README.md`, `AGENTS.md`, `docs/architecture.md`, `docs/stock-eod-refactoring-plan-2026-07-15.md` |
+| `stock-batch-service/` | `README.md`, `AGENTS.md`, `docs/architecture.md`, `docs/stock-eod-refactoring-plan-2026-07-15.md`, `docs/stock-system-refactoring-2026-09-09.md` |
 | `stock-front-service/` | `README.md`, `AGENTS.md` |
 
 ## ZeroQ
