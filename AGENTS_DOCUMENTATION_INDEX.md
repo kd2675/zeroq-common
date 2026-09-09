@@ -51,7 +51,7 @@
 | `muse-back-service/` | `README.md`, `HELP.md`, `AGENTS.md`, `AGENTS_MUSE_CONTEST_UNIFIED.md` |
 | `muse-front-service/` | `README.md`, `AGENTS.md` |
 | `semo-back-service/` | `README.md`, `HELP.md`, `AGENTS.md` |
-| `semo-front-service/` | `README.md`, `AGENTS.md`, `SEMO_MORE_FEATURE_GUIDE.md`, `SEMO_COMMERCIAL_READINESS.md` |
+| `semo-front-service/` | `README.md`, `AGENTS.md`, `SEMO_MORE_FEATURE_GUIDE.md`, `SEMO_COMMERCIAL_READINESS.md`, `SEMO_STORE_RELEASE_CHECKLIST.md`, `SEMO_MORE_EXPANSION_PLAN.md` |
 | `sbng-front-service/` | `README.md`, `AGENTS.md` |
 
 ## Recommended Reading Order
