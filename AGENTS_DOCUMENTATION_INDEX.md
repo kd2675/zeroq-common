@@ -44,7 +44,7 @@
 | `zeroq-front-admin/` | `README.md`, `AGENTS.md` |
 | `zeroq-front-service/` | `README.md`, `AGENTS.md` |
 
-## Muse / Semo / SBNG
+## Muse / 세모동 / SBNG
 
 | 경로 | 문서 |
 |---|---|
@@ -72,8 +72,8 @@
 14. Stock 장마감·정산·야간 후처리 또는 주문·체결 부하 보호 작업이면 `stock-batch-service/docs/stock-eod-refactoring-plan-2026-07-15.md`
 15. Stock KOSPI 1/100 시장·V5 신규 시작이면 `stock-back-service/docs/market-simulation/21-kospi-one-hundredth-v5-fresh-start.md`
 16. Muse 작업이면 `muse-back-service/AGENTS_MUSE_CONTEST_UNIFIED.md`
-17. Semo 기능 판단·추가·재구성·UIUX 검증이면 `semo-front-service/SEMO_MORE_FEATURE_GUIDE.md`
-18. Semo 첫 사용·기능 연결 개선의 검증 및 출시 준비 경계는 `semo-front-service/SEMO_COMMERCIAL_READINESS.md`
+17. 세모동 기능 판단·추가·재구성·UIUX 검증이면 `semo-front-service/SEMO_MORE_FEATURE_GUIDE.md`
+18. 세모동 첫 사용·기능 연결 개선의 검증 및 출시 준비 경계는 `semo-front-service/SEMO_COMMERCIAL_READINESS.md`
 
 ## Maintenance Rules
 

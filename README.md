@@ -1,6 +1,6 @@
 # zeroq-common Workspace
 
-`zeroq-common`은 ZeroQ, Muse, Semo, SBNG 계열 서비스를 함께 다루는 혼합형 워크스페이스입니다.
+`zeroq-common`은 ZeroQ, Muse, 세모동, SBNG 계열 서비스를 함께 다루는 혼합형 워크스페이스입니다.
 
 - 백엔드: 루트 Gradle 멀티모듈 Spring Boot 워크스페이스
 - 프론트엔드: 각 디렉토리에서 독립 실행하는 Next.js 앱
@@ -62,7 +62,7 @@
 - `zeroq-front-service`: 일반 사용자용 서비스 프론트엔드
 - `zeroq-front-admin`: 관리자용 프론트엔드
 
-### Muse / Semo / SBNG
+### Muse / 세모동 / SBNG
 - `muse-back-service`: contest, gallery, home, overview, profile API
 - `muse-front-service`: Muse 메인 제품 프론트엔드
 - `semo-back-service`: 실제 DB 기반 `club`, `profile`, `notice`, `schedule`, `poll`, `attendance`, `timeline`, `finance`, `tournament`, `bracket`, `role management`, `dashboard`, `activity log` API
@@ -74,7 +74,7 @@
 - `stock-batch-service`: 외부 시세 수집, Redis 최신가 캐시, 미체결 주문 체결 판단, 일별 정산 워커
 - `stock-front-service`: 주식 모의투자 사용자용 Next.js 앱
 
-## Semo Snapshot
+## 세모동 Snapshot
 
 `semo`는 더 이상 인증 셸 단계가 아닙니다. 현재 코드는 아래 흐름을 기준으로 설명하는 편이 맞습니다.
 
@@ -141,14 +141,14 @@
 ./gradlew test
 ```
 
-### Semo backend
+### 세모동 backend
 ```bash
 ./gradlew :semo-back-service:compileJava
 ./gradlew :semo-back-service:test
 ./gradlew :semo-back-service:bootRun
 ```
 
-### Semo frontend
+### 세모동 frontend
 ```bash
 cd semo-front-service
 npm install
@@ -255,7 +255,7 @@ npm run build
 - Command reference: `HELP.md`
 - Local environment setup: [LOCAL_DEVELOPMENT.md](LOCAL_DEVELOPMENT.md)
 - Documentation index: `AGENTS_DOCUMENTATION_INDEX.md`
-- Semo More feature guide: `semo-front-service/SEMO_MORE_FEATURE_GUIDE.md`
+- 세모동 More feature guide: `semo-front-service/SEMO_MORE_FEATURE_GUIDE.md`
 - Muse operational note: `muse-back-service/AGENTS_MUSE_CONTEST_UNIFIED.md`
 - ZeroQ distance sensor hardware: `zeroq-back-sensor/ZEROQ_SPOT_SENSOR_HARDWARE.md`
 - ZeroQ BLE sensor protocol: `zeroq-sensor-gateway/ZEROQ_SENSOR_PROTOCOL.md`

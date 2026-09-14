@@ -39,7 +39,7 @@
 
 ### 직접 연결
 
-ZeroQ 사용자/관리자, SEMO, Stock 프론트는 기본 `NEXT_PUBLIC_API_MODE=direct`입니다. 도메인 API를 각각 `20180`, `20280`, `20480`으로 호출하고 인증은 `9000`으로 호출합니다.
+ZeroQ 사용자/관리자, 세모동, Stock 프론트는 기본 `NEXT_PUBLIC_API_MODE=direct`입니다. 도메인 API를 각각 `20180`, `20280`, `20480`으로 호출하고 인증은 `9000`으로 호출합니다.
 
 ```bash
 ./gradlew :auth-back-server:bootRun
@@ -62,7 +62,7 @@ Muse 프론트의 기본 API는 Gateway `8080`입니다. Eureka, auth, cloud, Mu
 
 각각 별도 터미널에서 실행한 뒤 Muse 프론트에서 `npm run local`을 실행합니다. Eureka 등록이 완료되기 전에는 Gateway가 `503`을 반환할 수 있습니다.
 
-ZeroQ/SEMO/Stock을 Gateway로 전환할 때도 해당 백엔드에 `--spring.profiles.active=local`을 지정합니다. 프론트는 모드뿐 아니라 **명시한 도메인 API URL과 auth URL도 모두** `http://localhost:8080`으로 바꿉니다. 기존 URL이 모드 기본값보다 우선하기 때문입니다.
+ZeroQ/세모동/Stock을 Gateway로 전환할 때도 해당 백엔드에 `--spring.profiles.active=local`을 지정합니다. 프론트는 모드뿐 아니라 **명시한 도메인 API URL과 auth URL도 모두** `http://localhost:8080`으로 바꿉니다. 기존 URL이 모드 기본값보다 우선하기 때문입니다.
 
 ```dotenv
 # 예: zeroq-front-service/.env.local
@@ -78,14 +78,14 @@ SEMO는 `NEXT_PUBLIC_SEMO_API_URL`, Stock은 `NEXT_PUBLIC_STOCK_API_URL`을 사�
 | 설정 | 일치해야 하는 프로젝트 / 용도 |
 |---|---|
 | AUTH_JWT_SECRET / CLOUD_JWT_SECRET | auth와 image의 AUTH_JWT_SECRET = cloud의 CLOUD_JWT_SECRET. HS512 키는 64바이트 이상 |
-| ATTACHMENT_INTERNAL_TOKEN | image, SEMO, Muse의 첨부파일 확정·조회·정리 내부 인증 |
+| ATTACHMENT_INTERNAL_TOKEN | image, 세모동, Muse의 첨부파일 확정·조회·정리 내부 인증 |
 | STOCK_BATCH_INTERNAL_TOKEN | cloud와 stock-batch. local의 개발용 기본 토큰은 운영에서 사용하지 않음 |
 | ZEROQ_GATEWAY_SHARED_SECRET | cloud와 zeroq-sensor-gateway 간 HMAC 인증 |
 | GATEWAY_LOCAL_API_KEY | 센서 스캐너가 로컬 zeroq-sensor-gateway API를 호출할 때 보내는 키 |
 | SENSOR_DB_* | zeroq-back-service의 센서 조회 DB와 zeroq-back-sensor의 저장 DB |
 | STOCK_DB_* | stock-back-service와 stock-batch-service의 업무 DB |
 
-이미 설정된 비밀값은 유지하고 누락 항목을 맞춥니다. 이 워크스페이스의 로컬 설정 정리에서는 기존 image 토큰을 기준으로 SEMO/Muse를 맞췄으며, 없던 ZeroQ HMAC/로컬 API 키와 SBNG 관리자 비밀번호/세션 키는 개인 환경 파일에 생성했습니다. SBNG 관리자는 `sbng-front-service/.env.local`의 값을 사용하며 공용 기본 비밀번호는 없습니다.
+이미 설정된 비밀값은 유지하고 누락 항목을 맞춥니다. 이 워크스페이스의 로컬 설정 정리에서는 기존 image 토큰을 기준으로 세모동/Muse를 맞췄으며, 없던 ZeroQ HMAC/로컬 API 키와 SBNG 관리자 비밀번호/세션 키는 개인 환경 파일에 생성했습니다. SBNG 관리자는 `sbng-front-service/.env.local`의 값을 사용하며 공용 기본 비밀번호는 없습니다.
 
 Naver Client ID는 지도 공개 설정에 사용할 수 있지만 Client Secret은 `NEXT_PUBLIC_*`에 넣지 않습니다. OAuth 공급자 키, Toss 결제 키, BLE 센서별 키는 외부 발급/실물 설정이 필요한 값이므로 임의로 채우지 않습니다. 기존 OAuth/지도 설정은 보존하며, Muse 결제는 필요한 키를 설정하고 명시적으로 활성화하기 전까지 비활성화 상태로 둡니다. BLE unsigned 허용도 켜지 않습니다. 하드웨어 스캐너 사용 시에는 위 로컬 API 키와 별도로 센서별 키/등록 상태를 실제 장치와 맞춰야 합니다.
 
@@ -95,7 +95,7 @@ Naver Client ID는 지도 공개 설정에 사용할 수 있지만 Client Secret
 
 - Auth: `AUTH_DB_URL`, `AUTH_DB_USERNAME`, `AUTH_DB_PASSWORD`
 - Muse: `MUSE_DB_URL`, `MUSE_DB_USERNAME`, `MUSE_DB_PASSWORD`
-- SEMO: `SEMO_DB_URL`, `SEMO_DB_USERNAME`, `SEMO_DB_PASSWORD`
+- 세모동: `SEMO_DB_URL`, `SEMO_DB_USERNAME`, `SEMO_DB_PASSWORD`
 - ZeroQ: `ZEROQ_SERVICE_DB_*`, `ZEROQ_ADMIN_DB_*`, `SENSOR_DB_*`
 - Stock: `STOCK_DB_*`, 배치 메타데이터는 `STOCK_BATCH_DB_*`, Redis는 `STOCK_REDIS_HOST`, `STOCK_REDIS_PORT`
 
@@ -110,7 +110,7 @@ node scripts/verify-local-environment.mjs
 ./gradlew test --max-workers=2 --console=plain
 ```
 
-환경 검증 스크립트는 SEMO 프론트에 설치된 `js-yaml`을 재사용합니다. 의존성이 없다면 `semo-front-service`에서 먼저 `npm ci`를 실행합니다. 이 스크립트는 현재 로컬 파일 기준으로 YAML 필수 placeholder, 포트, 프론트 direct/gateway URL, 주요 내부 토큰 일치를 확인하고 비밀값은 출력하지 않습니다. 모든 Spring 바인딩/Next 환경 우선순위를 대체하는 실행기는 아니며, 네트워크 연결이나 로그인 성공을 증명하지 않습니다.
+환경 검증 스크립트는 세모동 프론트에 설치된 `js-yaml`을 재사용합니다. 의존성이 없다면 `semo-front-service`에서 먼저 `npm ci`를 실행합니다. 이 스크립트는 현재 로컬 파일 기준으로 YAML 필수 placeholder, 포트, 프론트 direct/gateway URL, 주요 내부 토큰 일치를 확인하고 비밀값은 출력하지 않습니다. 모든 Spring 바인딩/Next 환경 우선순위를 대체하는 실행기는 아니며, 네트워크 연결이나 로그인 성공을 증명하지 않습니다.
 
 각 프론트 디렉토리에서는 다음을 실행합니다.
 
