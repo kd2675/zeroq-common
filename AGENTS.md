@@ -22,6 +22,7 @@
 - `zeroq-back-sensor/`
 - `zeroq-sensor-gateway/`
 - `semo-back-service/`
+- `HANIPMAN-back-service/`
 - `muse-back-service/`
 - `image-back-server/`
 - `stock-back-service/`
@@ -32,6 +33,7 @@
 - `zeroq-front-service/`
 - `muse-front-service/`
 - `semo-front-service/`
+- `HANIPMAN-front-service/`
 - `sbng-front-service/`
 - `stock-front-service/`
 

@@ -55,6 +55,8 @@ artifacts/
 .turbo/
 
 # Nested service repositories managed by their own Git histories
+/HANIPMAN-back-service/
+/HANIPMAN-front-service/
 #/auth-back-server/
 #/auth-common-core/
 #/cloud-back-server/

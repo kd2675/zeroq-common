@@ -12,7 +12,7 @@ const failures = [];
 const backends = [
   "auth-back-server", "cloud-back-server", "eureka-back-server", "image-back-server",
   "zeroq-back-service", "zeroq-back-sensor", "zeroq-sensor-gateway",
-  "semo-back-service", "muse-back-service", "stock-back-service", "stock-batch-service",
+  "semo-back-service", "muse-back-service", "stock-back-service", "stock-batch-service", "HANIPMAN-back-service",
 ];
 const frontends = [
   ["muse-front-service", 3000, "muse-back-service", "NEXT_PUBLIC_API_BASE_URL"],
@@ -21,6 +21,7 @@ const frontends = [
   ["semo-front-service", 3003, "semo-back-service", "NEXT_PUBLIC_SEMO_API_URL"],
   ["sbng-front-service", 3004],
   ["stock-front-service", 3005, "stock-back-service", "NEXT_PUBLIC_STOCK_API_URL"],
+  ["HANIPMAN-front-service", 3006, "HANIPMAN-back-service", "HANIPMAN_API_PROXY_URL"],
 ];
 
 function check(condition, message) {
@@ -145,6 +146,7 @@ function sameSetting(leftProject, leftKey, rightProject, rightKey) {
   check(Boolean(left) && left === right, `${leftProject}.${leftKey} must match ${rightProject}.${rightKey} (values withheld)`);
 }
 sameSetting("auth-back-server", "app.jwt.secret", "cloud-back-server", "app.jwt.secret");
+sameSetting("auth-back-server", "app.jwt.secret", "HANIPMAN-back-service", "hanipman.auth.secret");
 sameSetting("auth-back-server", "app.jwt.secret", "image-back-server", "app.jwt.secret");
 sameSetting("image-back-server", "attachment.internal-token", "semo-back-service", "integration.image.internal-token");
 sameSetting("image-back-server", "attachment.internal-token", "muse-back-service", "integration.image.internal-token");
@@ -167,6 +169,22 @@ for (const [project, port, backend, apiKey] of frontends) {
   registerPort(project, port);
   if (project === "sbng-front-service") {
     check(Boolean(environment.SBNG_ADMIN_PASSWORD && environment.SBNG_ADMIN_SESSION_SECRET), `${project}: local admin credentials are missing`);
+  } else if (project === "HANIPMAN-front-service") {
+    const service = resolvedBackends.get(backend);
+    const url = environment.HANIPMAN_API_PROXY_URL ?? "http://127.0.0.1:20580";
+    try {
+      const parsed = new URL(url);
+      check(["localhost", "127.0.0.1"].includes(parsed.hostname) && Number(parsed.port) === service?.["server.port"], `${project}: server proxy must match HANIPMAN local port`);
+      const auth = new URL(service?.["hanipman.auth.base-url"]);
+      check(["localhost", "127.0.0.1"].includes(auth.hostname) && Number(auth.port) === resolvedBackends.get("auth-back-server")?.["server.port"], `${backend}: shared auth port mismatch`);
+    } catch { failures.push(`${project}: invalid proxy/auth URL`); }
+    try {
+      const hanipmanDb = new URL((service?.["spring.datasource.url"] ?? "").replace(/^jdbc:/, ""));
+      const semoDb = new URL((resolvedBackends.get("semo-back-service")?.["database.datasource.pub.master.url"] ?? "").replace(/^jdbc:/, ""));
+      check(hanipmanDb.protocol === "mysql:" && hanipmanDb.host === semoDb.host && hanipmanDb.pathname === "/HANIPMAN",
+        `${backend}: use the same development DB endpoint as SEMO with the separate HANIPMAN schema`);
+    } catch { failures.push(`${backend}: invalid development database URL`); }
+    check(service?.["spring.jpa.hibernate.ddl-auto"] === "validate", `${backend}: schema generation must remain validate`);
   } else {
     const gatewayMode = project === "muse-front-service" || environment.NEXT_PUBLIC_API_MODE === "gateway";
     const expectedApiPort = gatewayMode ? 8080 : resolvedBackends.get(backend)?.["server.port"];
@@ -185,6 +203,6 @@ if (failures.length) {
   for (const failure of failures) console.error(`FAIL: ${failure}`);
   process.exitCode = 1;
 } else {
-  console.log("Local environment contracts passed: 11 backend apps, 6 frontend apps, 2 libraries.");
+  console.log(`Local environment contracts passed: ${backends.length} backend apps, ${frontends.length} frontend apps, 2 libraries.`);
 }
 console.log("Static configuration only: no DB connection, migration, scheduled job, payment, or hardware request was executed.");

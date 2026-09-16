@@ -54,6 +54,13 @@
 | `semo-front-service/` | `README.md`, `AGENTS.md`, `SEMO_MORE_FEATURE_GUIDE.md`, `SEMO_COMMERCIAL_READINESS.md`, `SEMO_STORE_RELEASE_CHECKLIST.md`, `SEMO_MORE_EXPANSION_PLAN.md` |
 | `sbng-front-service/` | `README.md`, `AGENTS.md` |
 
+## HANIPMAN
+
+| 경로 | 문서 |
+|---|---|
+| `HANIPMAN-back-service/` | `README.md` (독립 Git 관리·SEMO 개발 DB 연결·local/dev 실행), `AGENTS.md` |
+| `HANIPMAN-front-service/` | `README.md` (독립 Git 관리·실행), `AGENTS.md`, `HANIPMAN_PROJECT_GUIDE.md` (공통 제품 방향), `docs/DESIGN_AND_IMPLEMENTATION.md` (현재 구현·검증), `docs/QA_INVENTORY.md` |
+
 ## Recommended Reading Order
 
 1. `README.md`
