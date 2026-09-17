@@ -55,9 +55,51 @@ function flatten(value, prefix = "", result = {}) {
   return result;
 }
 
-function loadYaml(file) {
+function profileMatches(expression, profiles) {
+  const tokens = String(expression).match(/[\w.-]+|[!&|()]/g) ?? [];
+  if (tokens.join("") !== String(expression).replace(/\s/g, "")) throw new Error("unsupported profile expression");
+  let index = 0;
+  function primary() {
+    const token = tokens[index++];
+    if (token === "!") return !primary();
+    if (token === "(") {
+      const result = or();
+      if (tokens[index++] !== ")") throw new Error("unclosed profile expression");
+      return result;
+    }
+    if (!token || !/^[\w.-]+$/.test(token)) throw new Error("invalid profile expression");
+    return profiles.includes(token);
+  }
+  function and() {
+    let result = primary();
+    while (tokens[index] === "&") { index++; const right = primary(); result = result && right; }
+    return result;
+  }
+  function or() {
+    let result = and();
+    while (tokens[index] === "|") { index++; const right = and(); result = result || right; }
+    return result;
+  }
+  const result = or();
+  if (index !== tokens.length) throw new Error("invalid profile expression");
+  return result;
+}
+
+assert.equal(profileMatches("local & !local-direct", ["local", "local-direct"]), false);
+assert.equal(profileMatches("local & !local-direct", ["local"]), true);
+assert.equal(profileMatches("(local | dev) & !test", ["dev"]), true);
+assert.throws(() => profileMatches("local &", ["local"]));
+
+function loadYaml(file, profiles = []) {
   try {
-    return flatten(yaml.load(fs.readFileSync(file, "utf8")));
+    const properties = {};
+    for (const document of yaml.loadAll(fs.readFileSync(file, "utf8"))) {
+      const flat = flatten(document);
+      const activation = flat["spring.config.activate.on-profile"];
+      if (activation && !profileMatches(activation, profiles)) continue;
+      Object.assign(properties, flat);
+    }
+    return properties;
   } catch {
     throw new Error(`${path.relative(root, file)}: cannot parse YAML (values withheld)`);
   }
@@ -119,7 +161,7 @@ for (const project of backends) {
     const profiles = [...new Set([...(Array.isArray(group) ? group : group ? [group] : []), profile])];
     for (const selected of profiles) {
       const file = path.join(resources, `application-${selected}.yml`);
-      if (fs.existsSync(file)) Object.assign(properties, loadYaml(file));
+      if (fs.existsSync(file)) Object.assign(properties, loadYaml(file, profiles));
     }
     const imports = properties["spring.config.import"] ?? [];
     if (usesEnvFile) {
@@ -171,12 +213,21 @@ for (const [project, port, backend, apiKey] of frontends) {
     check(Boolean(environment.SBNG_ADMIN_PASSWORD && environment.SBNG_ADMIN_SESSION_SECRET), `${project}: local admin credentials are missing`);
   } else if (project === "HANIPMAN-front-service") {
     const service = resolvedBackends.get(backend);
-    const url = environment.HANIPMAN_API_PROXY_URL ?? "http://127.0.0.1:20580";
+    const mode = environment.HANIPMAN_CONNECTION_MODE ?? "direct";
+    check(["direct", "cloud"].includes(mode), `${project}: HANIPMAN_CONNECTION_MODE must be direct or cloud`);
+    const cloudPort = resolvedBackends.get("cloud-back-server")?.["server.port"];
+    const cloudUrl = environment.HANIPMAN_CLOUD_PROXY_URL ?? "http://127.0.0.1:8080";
+    const url = mode === "cloud" ? cloudUrl : environment.HANIPMAN_API_PROXY_URL ?? "http://127.0.0.1:20580";
     try {
       const parsed = new URL(url);
-      check(["localhost", "127.0.0.1"].includes(parsed.hostname) && Number(parsed.port) === service?.["server.port"], `${project}: server proxy must match HANIPMAN local port`);
+      check(["localhost", "127.0.0.1"].includes(parsed.hostname) && Number(parsed.port) === (mode === "cloud" ? cloudPort : service?.["server.port"]), `${project}: server proxy must match its direct/cloud mode`);
       const auth = new URL(service?.["hanipman.auth.base-url"]);
-      check(["localhost", "127.0.0.1"].includes(auth.hostname) && Number(auth.port) === resolvedBackends.get("auth-back-server")?.["server.port"], `${backend}: shared auth port mismatch`);
+      check(["localhost", "127.0.0.1"].includes(auth.hostname) && [cloudPort, resolvedBackends.get("auth-back-server")?.["server.port"]].includes(Number(auth.port)), `${backend}: shared auth/direct-cloud port mismatch`);
+      const social = new URL(mode === "cloud" ? environment.HANIPMAN_CLOUD_PUBLIC_URL ?? "http://localhost:8080" : environment.HANIPMAN_AUTH_PUBLIC_URL ?? "http://localhost:9000");
+      check(["localhost", "127.0.0.1"].includes(social.hostname) && Number(social.port) === (mode === "cloud" ? cloudPort : resolvedBackends.get("auth-back-server")?.["server.port"]), `${project}: public AUTH origin must match its direct/cloud mode`);
+      const frontOrigin = new URL(environment.HANIPMAN_FRONT_BASE_URL ?? "http://localhost:3006").origin;
+      check(social.hostname === new URL(frontOrigin).hostname, `${project}: local frontend and public AUTH hostname must match for cookies`);
+      check(resolvedBackends.get("auth-back-server")?.["app.oauth2.social.redirect-uris.hanipman"] === `${frontOrigin}/auth/callback`, `${project}: shared AUTH and frontend HANIPMAN_FRONT_BASE_URL must match`);
     } catch { failures.push(`${project}: invalid proxy/auth URL`); }
     try {
       const hanipmanDb = new URL((service?.["spring.datasource.url"] ?? "").replace(/^jdbc:/, ""));

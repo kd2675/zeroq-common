@@ -23,6 +23,7 @@
 | zeroq-back-sensor | local | 20181 | zeroq-back-sensor/.env |
 | zeroq-sensor-gateway | local | 20191 | zeroq-sensor-gateway/.env |
 | semo-back-service | local-direct | 20280 | semo-back-service/.env |
+| HANIPMAN-back-service | local-direct | 20580 | HANIPMAN-back-service/.env |
 | muse-back-service | local | 20281 | muse-back-service/.env |
 | stock-back-service | local-direct | 20480 | stock-back-service/.env |
 | stock-batch-service | local-direct | 20481 | stock-batch-service/.env |
@@ -32,6 +33,7 @@
 | semo-front-service | npm run dev | 3003 | semo-front-service/.env.local |
 | sbng-front-service | npm run dev | 3004 | sbng-front-service/.env.local |
 | stock-front-service | npm run dev | 3005 | stock-front-service/.env.local |
+| HANIPMAN-front-service | npm run dev | 3006 | HANIPMAN-front-service/.env.local |
 
 `web-common-core`와 `auth-common-core`는 라이브러리이므로 별도 실행 포트나 `.env`가 없습니다. Muse와 SEMO의 **local** 포트는 다릅니다. 다른 프로필의 포트까지 같은 것은 아닙니다.
 
@@ -129,3 +131,11 @@ npm run build
 - 루트 Gradle 기본 테스트: XML 결과 기준 2,714건, 실패/오류 0건. 일부 변경 없는 모듈은 Gradle up-to-date 결과를 재사용.
 - 프론트 6개 앱: `lint`, `verify:auth`, `build` 모두 통과. 실제 브라우저 로그인/외부 서비스 연결 검증과는 구분.
 - 개인 환경 파일: Git 제외 및 권한 `600` 확인. 이 결과는 확인 시점의 개인 로컬 설정 기준이며 다른 PC에는 실제 비밀값을 별도로 설정해야 함.
+
+## HANIPMAN 소셜 로그인과 연결 모드
+
+한입만은 프론트 서버의 `HANIPMAN_CONNECTION_MODE=direct|cloud`로 업무 API 프록시와 브라우저의 공개 AUTH 주소를 함께 선택한다. `cloud`의 업무 API는 `HANIPMAN_CLOUD_PROXY_URL`, 브라우저 인증은 `HANIPMAN_CLOUD_PUBLIC_URL`을 사용한다. Direct 인증은 `HANIPMAN_AUTH_PUBLIC_URL`을 사용한다. 한입만 백엔드 기본은 `local-direct`, Eureka/Cloud 연결은 `local`, 개발 서버 배포는 `dev`다. 어느 로컬 모드에서도 SEMO와 같은 개발 MySQL 서버의 별도 HANIPMAN 스키마를 사용한다.
+
+AUTH와 한입만 프론트의 `HANIPMAN_FRONT_BASE_URL`을 맞추고, 네이버/카카오 제공자 콜백은 AUTH(9000) 또는 Cloud(8080)의 `/login/oauth2/code/{provider}-hanipman` 주소를 사용한다. 프론트 `/auth/callback`은 인증 완료 후 화면 복귀 경로다. 자세한 환경값·명령·콜백·검증 범위는 [한입만 소셜 로그인 안내](HANIPMAN-front-service/docs/SOCIAL_LOGIN.md)를 따른다.
+
+한입만 백엔드 로그는 SEMO처럼 앱 경고/오류와 SQL 로그를 분리합니다. 기본 경로는 실행 디렉터리 기준 `../logs/HANIPMAN-back-service`이며 `HANIPMAN_LOG_PATH`로 재지정합니다. SQL 바인딩 값은 끄고 test에서는 파일을 생성하지 않습니다. 보관 정책은 [백엔드 로그 설정](HANIPMAN-back-service/README.md#로그-설정)을 따릅니다.

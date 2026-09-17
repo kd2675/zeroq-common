@@ -58,8 +58,8 @@
 
 | 경로 | 문서 |
 |---|---|
-| `HANIPMAN-back-service/` | `README.md` (독립 Git 관리·SEMO 개발 DB 연결·local/dev 실행), `AGENTS.md` |
-| `HANIPMAN-front-service/` | `README.md` (독립 Git 관리·실행), `AGENTS.md`, `HANIPMAN_PROJECT_GUIDE.md` (공통 제품 방향), `docs/DESIGN_AND_IMPLEMENTATION.md` (현재 구현·검증), `docs/QA_INVENTORY.md` |
+| `HANIPMAN-back-service/` | `README.md` (독립 Git 관리·SEMO 개발 DB 연결·local/dev 실행·SEMO 기준 환경별 로그), `AGENTS.md` |
+| `HANIPMAN-front-service/` | `README.md` (독립 Git 관리·실행), `AGENTS.md`, `HANIPMAN_PROJECT_GUIDE.md` (공통 제품 방향), `docs/DESIGN_AND_IMPLEMENTATION.md` (현재 구현·검증), `docs/QA_INVENTORY.md`, `docs/DISCOVERY_CONNECTIONS.md` (조회 기록·콘텐츠 연결), `docs/SUBSCRIPTIONS_REACTIONS.md` (회원 구독·3종 단일 반응), `docs/PICKED_HANIP.md` (원본을 참고한 경험 공유), `docs/SOCIAL_LOGIN.md` (공통 AUTH 로그인·제공자/프론트 콜백 구분·direct/cloud 연결·검증) |
 
 ## Recommended Reading Order
 
@@ -87,3 +87,5 @@
 - 프로젝트 구조가 바뀌면 루트 문서와 대상 프로젝트 문서를 함께 갱신한다.
 - 문서보다 코드와 설정 파일이 우선이다.
 - 프로젝트에 문서가 새로 추가되거나 삭제되면 이 인덱스를 같이 수정한다.
+
+- `HANIPMAN-front-service/docs/COMMUNITY_REBUILD.md`: 사용자 피드·기업 승인·판매 링크 재구성 및 격리 여정/개발 DB 검증.

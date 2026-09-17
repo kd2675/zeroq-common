@@ -81,9 +81,10 @@
 - 제품 방향·구성도: [한입만 · JUST ONE BITE](HANIPMAN-front-service/HANIPMAN_PROJECT_GUIDE.md).
 
 - `HANIPMAN-back-service`: Java 21 / Spring Boot 기반 제품·리뷰·제보·운영 API. 기본 포트 `20580`.
-- `HANIPMAN-front-service`: Next.js / React Query / Motion 기반 발견·보관·주인장 픽·운영 화면. 기본 포트 `3006`.
+- `HANIPMAN-front-service`: Next.js / React Query / Motion 기반 한입만 탐색·구독·픽한 경험 공유·운영 화면. 기본 포트 `3006`.
 - 실행: 루트 `./gradlew :HANIPMAN-back-service:bootRun`, 프론트 디렉터리 `npm ci` 후 `npm run dev`.
 - 공통 AUTH 계정과 서비스 전용 프로필을 사용하고 SEMO와 같은 개발 DB 서버의 별도 `HANIPMAN` 스키마에 활동을 저장합니다. 결제·주문은 미구현입니다.
+- 네이버·카카오 소셜 로그인과 direct/cloud 연결: [연결 안내](HANIPMAN-front-service/docs/SOCIAL_LOGIN.md).
 - 상세: [백엔드 안내](HANIPMAN-back-service/README.md), [프론트 안내](HANIPMAN-front-service/README.md).
 
 ## 세모동 Snapshot
@@ -120,7 +121,7 @@
 - `zeroq-sensor-gateway`: `20191`
 - `muse-back-service`: `20281` (`local`, `MUSE_SERVER_PORT`로 변경 가능), `20280` (`dev`), `10280` (`prod`), `30280` (`test`)
 - `semo-back-service`: `20280` (`local/dev`), `10280` (`prod`), `30280` (`test`)
-- `HANIPMAN-back-service`: `20580` (기본 `local`, 개발 DB `kimd0.iptime.org:23306/HANIPMAN`, 공통 AUTH `9000`)
+- `HANIPMAN-back-service`: `20580` (기본 `local-direct`, 개발 DB `kimd0.iptime.org:23306/HANIPMAN`, 공통 AUTH `9000`)
 - `stock-back-service`: `20480` (`local/dev`), `10480` (`prod`), `30480` (`test`)
 - `stock-batch-service`: `20481` (`local/local-direct/dev`), `30481` (`test`), `10481` (`prod`)
 
