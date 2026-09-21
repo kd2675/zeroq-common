@@ -8,7 +8,7 @@
 |---|---|
 | `README.md` | 워크스페이스 전체 구조와 실행 개요 |
 | `HELP.md` | 루트에서 자주 쓰는 명령 모음 |
-| `LOCAL_DEVELOPMENT.md` | 전체 프로젝트 local env, 포트, direct/gateway 연결, 내부 토큰 정합성 |
+| `LOCAL_DEVELOPMENT.md` | 전체 프로젝트 local env, 포트, 이미지 서버 환경별 포트, direct/gateway 연결, 내부 토큰 정합성 |
 | `scripts/verify-local-environment.mjs` | 비밀값을 출력하지 않는 로컬 환경 정적 검증 |
 | `AGENTS.md` | 작업 규칙과 문서 유지 기준 |
 | `COMMIT_MESSAGE_CONVENTION.md` | 한국어 커밋 메시지 작성 규칙 |

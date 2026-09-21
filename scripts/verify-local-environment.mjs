@@ -192,6 +192,16 @@ sameSetting("auth-back-server", "app.jwt.secret", "HANIPMAN-back-service", "hani
 sameSetting("auth-back-server", "app.jwt.secret", "image-back-server", "app.jwt.secret");
 sameSetting("image-back-server", "attachment.internal-token", "semo-back-service", "integration.image.internal-token");
 sameSetting("image-back-server", "attachment.internal-token", "muse-back-service", "integration.image.internal-token");
+const imagePort = resolvedBackends.get("image-back-server")?.["server.port"];
+function checkImagePort(project, value) {
+  try {
+    const url = new URL(value);
+    const port = Number(url.port || (url.protocol === "https:" ? 443 : 80));
+    check(port === imagePort, `${project}: image URL port must match image-back-server (${imagePort})`);
+  } catch { failures.push(`${project}: invalid image URL (value withheld)`); }
+}
+for (const project of ["semo-back-service", "muse-back-service"])
+  checkImagePort(project, resolvedBackends.get(project)?.["integration.image.base-url"]);
 sameSetting("cloud-back-server", "stock.batch.internal.token", "stock-batch-service", "stock.batch.internal.token");
 sameSetting("cloud-back-server", "gateway.auth.shared-secret", "zeroq-sensor-gateway", "gateway.cloud.service-auth-secret");
 sameSetting("stock-back-service", "database.datasource.pub.master.password", "stock-batch-service", "spring.datasource.password");
@@ -246,6 +256,8 @@ for (const [project, port, backend, apiKey] of frontends) {
       catch { failures.push(`${project}: invalid ${key}`); }
     }
   }
+  if (["semo-front-service", "muse-front-service"].includes(project))
+    checkImagePort(project, environment.NEXT_PUBLIC_IMAGE_BASE_URL ?? "http://localhost:20380");
   console.log(`${project}: port ${port}, local environment checked`);
 }
 

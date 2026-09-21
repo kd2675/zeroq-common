@@ -18,7 +18,7 @@
 | auth-back-server | local-direct | 9000 | auth-back-server/.env |
 | cloud-back-server | local | 8080 | cloud-back-server/.env |
 | eureka-back-server | local | 8761 | 불필요 (YAML 기본 설정) |
-| image-back-server | local | 8081 | image-back-server/.env |
+| image-back-server | local | 20380 | image-back-server/.env |
 | zeroq-back-service | local-direct | 20180 | zeroq-back-service/.env |
 | zeroq-back-sensor | local | 20181 | zeroq-back-sensor/.env |
 | zeroq-sensor-gateway | local | 20191 | zeroq-sensor-gateway/.env |
@@ -36,6 +36,8 @@
 | HANIPMAN-front-service | npm run dev | 3006 | HANIPMAN-front-service/.env.local |
 
 `web-common-core`와 `auth-common-core`는 라이브러리이므로 별도 실행 포트나 `.env`가 없습니다. Muse와 SEMO의 **local** 포트는 다릅니다. 다른 프로필의 포트까지 같은 것은 아닙니다.
+
+이미지 서버는 업무 서버의 환경별 번호 체계에 맞춰 local/dev `20380`, prod `10380`, test `30380`을 사용합니다. 이미지 서비스 번호는 `03`이며, `IMAGE_SERVER_PORT`로 변경하면 호출하는 SEMO·Muse의 `IMAGE_BACK_BASE_URL`과 프론트의 `NEXT_PUBLIC_IMAGE_BASE_URL`도 함께 변경합니다. 환경 파일에 명시한 URL은 프로필별 기본값보다 우선하므로 로컬 환경 파일을 운영·테스트 실행에 그대로 사용하지 않습니다.
 
 ## 직접 연결과 Gateway 연결
 

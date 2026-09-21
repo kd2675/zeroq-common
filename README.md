@@ -114,7 +114,7 @@
 ### Backend
 - `eureka-back-server`: `8761`
 - `cloud-back-server`: `8080`
-- `image-back-server`: `8081`
+- `image-back-server`: `20380`
 - `auth-back-server`: `9000` (`local`)
 - `zeroq-back-service`: `20180`
 - `zeroq-back-sensor`: `20181`
