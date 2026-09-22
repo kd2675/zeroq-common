@@ -1,5 +1,8 @@
 # 대학생 모집단 × 다중 동호회 활용 시나리오
 
+> 초기 제품 기획·시장 분석 자료입니다. 후보 기능과 수치는 현재 구현·운영 검증 결과를 뜻하지 않습니다. 현재 세모동 기능 계약은 [More 기능 가이드](../semo-front-service/SEMO_MORE_FEATURE_GUIDE.md), 실행 구조는 [프론트 README](../semo-front-service/README.md)를 따릅니다.
+
+
 ---
 
 ## 🎯 당신의 통찰이 중요한 이유

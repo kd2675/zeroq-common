@@ -220,7 +220,7 @@ for (const [project, port, backend, apiKey] of frontends) {
   const environment = { ...readEnv(path.join(directory, ".env")), ...readEnv(path.join(directory, ".env.local")), ...process.env };
   registerPort(project, port);
   if (project === "sbng-front-service") {
-    check(Boolean(environment.SBNG_ADMIN_PASSWORD && environment.SBNG_ADMIN_SESSION_SECRET), `${project}: local admin credentials are missing`);
+    // Public company site: the former admin login and its credentials were removed.
   } else if (project === "HANIPMAN-front-service") {
     const service = resolvedBackends.get(backend);
     const mode = environment.HANIPMAN_CONNECTION_MODE ?? "direct";

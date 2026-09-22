@@ -1,6 +1,6 @@
 # 로컬 환경 설정
 
-백엔드 11개, 프론트 6개와 공통 라이브러리 2개의 설정 기준입니다. 각 프로젝트의 실제 설정 파일과 README가 우선합니다.
+실행 백엔드 12개, 프론트 7개와 공통 라이브러리 2개의 설정 기준입니다. 각 프로젝트의 실제 설정 파일과 README가 우선합니다.
 
 ## 환경 파일
 
@@ -89,7 +89,7 @@ SEMO는 `NEXT_PUBLIC_SEMO_API_URL`, Stock은 `NEXT_PUBLIC_STOCK_API_URL`을 사�
 | SENSOR_DB_* | zeroq-back-service의 센서 조회 DB와 zeroq-back-sensor의 저장 DB |
 | STOCK_DB_* | stock-back-service와 stock-batch-service의 업무 DB |
 
-이미 설정된 비밀값은 유지하고 누락 항목을 맞춥니다. 이 워크스페이스의 로컬 설정 정리에서는 기존 image 토큰을 기준으로 세모동/Muse를 맞췄으며, 없던 ZeroQ HMAC/로컬 API 키와 SBNG 관리자 비밀번호/세션 키는 개인 환경 파일에 생성했습니다. SBNG 관리자는 `sbng-front-service/.env.local`의 값을 사용하며 공용 기본 비밀번호는 없습니다.
+이미 설정된 비밀값은 유지하고 누락 항목을 맞춥니다. SBNG는 전화 문의 안내 사이트이며 현재 관리자 로그인·문의 저장 API가 없습니다. 과거 문의 데이터와 개인 환경 파일은 문서 정리나 앱 빌드 과정에서 삭제하지 않습니다.
 
 Naver Client ID는 지도 공개 설정에 사용할 수 있지만 Client Secret은 `NEXT_PUBLIC_*`에 넣지 않습니다. OAuth 공급자 키, Toss 결제 키, BLE 센서별 키는 외부 발급/실물 설정이 필요한 값이므로 임의로 채우지 않습니다. 기존 OAuth/지도 설정은 보존하며, Muse 결제는 필요한 키를 설정하고 명시적으로 활성화하기 전까지 비활성화 상태로 둡니다. BLE unsigned 허용도 켜지 않습니다. 하드웨어 스캐너 사용 시에는 위 로컬 API 키와 별도로 센서별 키/등록 상태를 실제 장치와 맞춰야 합니다.
 
@@ -100,6 +100,7 @@ Naver Client ID는 지도 공개 설정에 사용할 수 있지만 Client Secret
 - Auth: `AUTH_DB_URL`, `AUTH_DB_USERNAME`, `AUTH_DB_PASSWORD`
 - Muse: `MUSE_DB_URL`, `MUSE_DB_USERNAME`, `MUSE_DB_PASSWORD`
 - 세모동: `SEMO_DB_URL`, `SEMO_DB_USERNAME`, `SEMO_DB_PASSWORD`
+- HANIPMAN: 해당 프로젝트 `.env.example`의 DB 설정과 별도 `HANIPMAN` 스키마 사용
 - ZeroQ: `ZEROQ_SERVICE_DB_*`, `ZEROQ_ADMIN_DB_*`, `SENSOR_DB_*`
 - Stock: `STOCK_DB_*`, 배치 메타데이터는 `STOCK_BATCH_DB_*`, Redis는 `STOCK_REDIS_HOST`, `STOCK_REDIS_PORT`
 
@@ -107,7 +108,7 @@ Stock의 `*_DB_URL`은 `jdbc:mysql://host:port/SCHEMA` 형태이며 연결 옵�
 
 ## 검증
 
-Node `22.22.2`와 Java `21`에서 확인합니다. 정확한 Node 허용 범위는 각 앱의 `package.json`을 따릅니다.
+Java `21`과 앱별 `package.json`의 Node 허용 범위를 사용합니다. SBNG는 Node `24` 이상, ZeroQ 사용자 앱은 명시된 LTS 범위를 요구합니다.
 
 ```bash
 node scripts/verify-local-environment.mjs
@@ -120,13 +121,16 @@ node scripts/verify-local-environment.mjs
 
 ```bash
 npm run lint
-npm run verify:auth
 npm run build
 ```
 
+인증 검증 명령은 앱별 README를 따릅니다. `verify:auth`는 해당 npm script가 있는 앱에서만 실행하며 SBNG와 HANIPMAN에 공통 적용하지 않습니다.
+
 전체 Gradle 기본 테스트에는 모듈에 설정된 제외 태그가 적용됩니다. 실제 MySQL 부하 테스트, HTTP 로그인 E2E, 외부 OAuth, 결제, 하드웨어 검증은 별도입니다. 운영 배포는 `dev`/`prod` 등 해당 프로필과 운영 비밀값을 명시하고 개인 `.env`를 배포하지 않습니다.
 
-### 2026-09-07 확인 결과
+### 과거 검증 기록: 2026-09-07
+
+아래는 HANIPMAN 추가와 이후 변경 이전의 실행 기록입니다. 현재 프로젝트 수·테스트 통과 여부를 나타내지 않습니다.
 
 - 로컬 환경 정적 검사: 19개 프로젝트 통과. 독립 앱 17개의 기본 포트 중복 없음.
 - Spring Boot 4.0.2의 `ConfigDataEnvironmentPostProcessor`로 11개 백엔드의 실제 설정 파일을 읽고 placeholder 해석 성공. 애플리케이션 빈/서버/DB 연결은 시작하지 않음.

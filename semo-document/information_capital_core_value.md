@@ -1,5 +1,8 @@
 # 클럽허브의 진정한 가치: 임원진을 위한 정보 자산화
 
+> 초기 제품 기획·시장 분석 자료입니다. 후보 기능과 수치는 현재 구현·운영 검증 결과를 뜻하지 않습니다. 현재 세모동 기능 계약은 [More 기능 가이드](../semo-front-service/SEMO_MORE_FEATURE_GUIDE.md), 실행 구조는 [프론트 README](../semo-front-service/README.md)를 따릅니다.
+
+
 ---
 
 ## 문제: 임원 교체 시 매번 "처음부터 시작"

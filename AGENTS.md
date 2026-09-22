@@ -1,10 +1,10 @@
-<!-- Updated: 2026-08-12 -->
+<!-- Updated: 2026-09-22 -->
 
 # zeroq-common Agent Guide
 
 ## Purpose
 
-`zeroq-common`은 ZeroQ, Muse, Semo, SBNG 서비스를 함께 다루는 혼합형 워크스페이스입니다.
+`zeroq-common`은 ZeroQ, Muse, Semo, HANIPMAN, Stock, SBNG 서비스를 함께 다루는 혼합형 워크스페이스입니다.
 
 - 백엔드: 루트 Gradle 멀티모듈
 - 프론트엔드: 독립 Next.js 앱
@@ -50,7 +50,8 @@
 - **변수/함수**: camelCase (`getUserById`, `isValid`)
 - **클래스/타입/인터페이스**: PascalCase (`UserService`, `CreateUserRequest`)
 - **상수**: UPPER_SNAKE_CASE (`MAX_RETRY_COUNT`, `DEFAULT_PAGE_SIZE`)
-- **파일명**: kebab-case (`user-service.ts`, `create-user.dto.ts`)
+- **Java 파일명**: public 클래스명과 동일한 PascalCase (`UserService.java`)
+- **프론트 파일명**: 아래 App Router·파일군별 규칙과 해당 앱의 기존 패턴을 따른다.
 - **테스트 파일**: 원본 파일명 + `.test` 또는 `.spec` (`user-service.test.ts`)
 - **DB 컬럼**: snake_case (`created_at`, `user_id`)
 
@@ -131,6 +132,7 @@
 
 - 루트 문서를 바꾸면 관련 서비스 문서와 `AGENTS_DOCUMENTATION_INDEX.md` 정합성도 확인합니다.
 - 서비스별 상세 규칙은 루트에 중복해서 적지 않고 각 프로젝트 문서에 둡니다.
+- 실행 명령은 서비스 README에 모으고 같은 내용을 별도 HELP나 안내 파일에 복제하지 않습니다. 과거 검증 기록은 날짜·대상과 현재 기준 문서를 명시합니다.
 - 서비스 문서에는 최소한 역할, 실행 명령, 포트, 주요 경로, 통합 의존성을 넣습니다.
 - 구현이 아직 얕은 프로젝트는 그 상태를 그대로 적고 과장하지 않습니다.
 - `semo` 문서는 mock 라우트와 실제 API 라우트를 구분해서 쓰지 말고, 현재 실제 동선 기준으로 설명합니다.
