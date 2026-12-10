@@ -64,7 +64,7 @@ artifacts/
 #/image-back-server/
 #/muse-back-service/
 #/muse-front-service/
-/sbng-front-service/
+#/sbng-front-service/
 #/semo-back-service/
 #/semo-front-service/
 #/stock-back-service/
